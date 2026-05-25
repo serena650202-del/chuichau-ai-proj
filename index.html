@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>115年度 上課日程表｜久朝企業</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --lan:  #3b6fd4;
+    --fs:   #2da85a;
+    --qi:   #e8650a;
+    --chen: #9b3ecf;
+    --ext:  #d93025;
+    --ttqs: #0a9e8f;
+    --bg:   #f0f4ff;
+    --card: #ffffff;
+    --navy: #1a2c4e;
+    --text: #2d3748;
+    --muted:#718096;
+    --border:#e2e8f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── Top Banner ── */
+  .banner {
+    background: linear-gradient(135deg, #1a2c4e 0%, #2d4a8a 60%, #3b6fd4 100%);
+    color: white;
+    padding: 28px 32px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 20px rgba(26,44,78,0.35);
+  }
+  .banner-left h1 { font-size: 1.35em; font-weight: 700; letter-spacing: 1px; }
+  .banner-left p  { font-size: 0.82em; opacity: 0.75; margin-top: 4px; }
+  .banner-right   { font-size: 2em; opacity: 0.25; }
+
+  /* ── Legend Bar ── */
+  .legend-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .legend-bar span { font-size: 0.72em; font-weight: 600; color: var(--muted); margin-right: 4px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72em;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.3px;
+  }
+  .badge::before { content:''; width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.6); }
+  .b-lan  { background: var(--lan); }
+  .b-fs   { background: var(--fs); }
+  .b-qi   { background: var(--qi); }
+  .b-chen { background: var(--chen); }
+  .b-ext  { background: var(--ext); }
+  .b-ttqs { background: var(--ttqs); }
+
+  /* ── Main Layout ── */
+  .main { padding: 28px 32px; max-width: 1400px; margin: 0 auto; }
+
+  /* ── Month Navigator ── */
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .nav-btn {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 18px;
+    cursor: pointer;
+    font-size: 1em;
+    color: var(--navy);
+    font-weight: 600;
+    transition: all 0.18s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  }
+  .nav-btn:hover { background: var(--navy); color: white; border-color: var(--navy); }
+  .nav-title {
+    font-size: 1.55em;
+    font-weight: 700;
+    color: var(--navy);
+    min-width: 200px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  /* ── Month Tabs ── */
+  .month-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 26px;
+  }
+  .tab {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-size: 0.78em;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .tab:hover  { border-color: var(--navy); color: var(--navy); }
+  .tab.active { background: var(--navy); color: white; border-color: var(--navy); }
+  .tab.has-events { border-color: #93b4f7; color: #2d4a8a; }
+  .tab.has-events.active { background: var(--navy); color: white; }
+
+  /* ── Calendar Card ── */
+  .cal-card {
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(26,44,78,0.10);
+    overflow: hidden;
+  }
+
+  /* ── Day Headers ── */
+  .cal-head {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: linear-gradient(135deg, #1a2c4e, #2d4a8a);
+  }
+  .cal-head div {
+    text-align: center;
+    padding: 12px 4px;
+    font-size: 0.8em;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 1px;
+  }
+  .cal-head div.h-sun { color: #ff9999; }
+  .cal-head div.h-sat { color: #99c4ff; }
+
+  /* ── Calendar Grid ── */
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border-top: 1px solid var(--border);
+  }
+  .cal-cell {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-height: 110px;
+    padding: 8px 6px 6px;
+    position: relative;
+    transition: background 0.15s;
+  }
+  .cal-cell:nth-child(7n) { border-right: none; }
+  .cal-cell.empty { background: #fafbff; }
+  .cal-cell:not(.empty):hover { background: #f5f8ff; }
+
+  .day-num {
+    font-size: 0.88em;
+    font-weight: 700;
+    text-align: right;
+    margin-bottom: 5px;
+    color: var(--text);
+    line-height: 1;
+  }
+  .cal-cell.c-sun .day-num { color: #c53030; }
+  .cal-cell.c-sat .day-num { color: #2563eb; }
+  .cal-cell.today { background: #fffbeb !important; }
+  .cal-cell.today .day-num {
+    background: #f59e0b;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    font-size: 0.8em;
+    float: right;
+  }
+
+  /* ── Event Pills ── */
+  .evt-pill {
+    display: block;
+    border-radius: 6px;
+    padding: 3px 6px;
+    margin-bottom: 3px;
+    font-size: 0.64em;
+    font-weight: 600;
+    color: white;
+    line-height: 1.4;
+    cursor: default;
+    transition: opacity 0.15s, transform 0.15s;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .evt-pill:hover { opacity: 0.88; transform: translateX(1px); white-space: normal; z-index: 10; position: relative; }
+  .evt-pill .time { opacity: 0.85; font-size: 0.88em; display: block; }
+  .p-lan  { background: var(--lan); }
+  .p-fs   { background: var(--fs); }
+  .p-qi   { background: var(--qi); }
+  .p-chen { background: var(--chen); }
+  .p-ext  { background: var(--ext); }
+  .p-ttqs { background: var(--ttqs); }
+
+  /* ── Summary Bar ── */
+  .summary {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .sum-chip {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 0.75em;
+    color: var(--text);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .sum-chip strong { color: var(--navy); }
+  .sum-chip .dot {
+    display: inline-block;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 680px) {
+    .banner { padding: 16px; }
+    .main   { padding: 16px; }
+    .legend-bar { padding: 8px 16px; gap: 8px; }
+    .cal-cell { min-height: 72px; padding: 4px 3px; }
+    .evt-pill { font-size: 0.58em; }
+    .nav-title { font-size: 1.2em; min-width: 160px; }
+  }
+
+  @media print {
+    body { background: white; }
+    .nav, .month-tabs, .legend-bar { display: none; }
+    .cal-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <div class="banner-left">
+    <h1>久朝企業有限公司</h1>
+    <p>民國 115 年度・企業人力資源提升計畫・上課日程表</p>
+  </div>
+  <div class="banner-right">📅</div>
+</div>
+
+<div class="legend-bar">
+  <span>講師</span>
+  <div class="badge b-lan">藍顧問</div>
+  <div class="badge b-fs">范瓊文 / 孫馨田</div>
+  <div class="badge b-qi">戚務漢</div>
+  <div class="badge b-chen">陳彥夫</div>
+  <div class="badge b-ext">外訓</div>
+  <div class="badge b-ttqs">洪國哲 TTQS</div>
+</div>
+
+<div class="main">
+  <div class="nav">
+    <button class="nav-btn" id="prev">&#8592; 上月</button>
+    <div class="nav-title" id="nav-title"></div>
+    <button class="nav-btn" id="next">下月 &#8594;</button>
+  </div>
+
+  <div class="month-tabs" id="tabs"></div>
+
+  <div class="cal-card">
+    <div class="cal-head">
+      <div class="h-sun">日</div>
+      <div>一</div><div>二</div><div>三</div><div>四</div><div>五</div>
+      <div class="h-sat">六</div>
+    </div>
+    <div class="cal-grid" id="grid"></div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+</div>
+
+<script>
+const MONTHS = ['','一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+const TODAY  = new Date();
+
+const EVTS = {
+  '2026-03-19':[{c:'fs',t:'范｜金屬機械業 ISO14067 碳足跡量化',h:'09:30-16:30'}],
+  '2026-03-26':[{c:'fs',t:'孫｜金屬機械業 ISO14067 碳足跡量化',h:'09:30-16:30'}],
+  '2026-04-02':[{c:'fs',t:'范｜金屬機械業 ISO14067 碳足跡量化',h:'09:30-16:30'}],
+  '2026-04-09':[{c:'fs',t:'孫｜人力資源管理發展趨勢（TTQS）',h:'09:30-16:30'}],
+  '2026-04-14':[{c:'lan',t:'藍｜TPS 精實生產－消除八大浪費',h:'08:00-17:00'}],
+  '2026-04-16':[{c:'fs',t:'孫｜金屬機械業 ISO14067 碳足跡量化',h:'09:30-16:30'}],
+  '2026-04-21':[{c:'lan',t:'藍｜TPS 精實生產－消除八大浪費',h:'08:00-17:00'}],
+  '2026-04-23':[{c:'fs',t:'范｜碳權抵換減量專案及管理機制',h:'09:30-16:30'}],
+  '2026-04-28':[{c:'lan',t:'藍｜TPS 精實生產－消除八大浪費',h:'08:00-17:00'}],
+  '2026-04-30':[{c:'fs',t:'孫｜碳權抵換減量專案及管理機制',h:'09:30-16:30'}],
+  '2026-05-05':[{c:'lan',t:'藍｜製造業現場管理 4M1E 合理化',h:'09:00-16:00'}],
+  '2026-05-07':[{c:'fs',t:'范｜碳邊境調整機制（CBAM）申報實務',h:'09:30-16:30'}],
+  '2026-05-12':[{c:'lan',t:'藍｜製造業現場管理 4M1E 合理化',h:'09:00-16:00'}],
+  '2026-05-13':[{c:'qi',t:'戚｜製造業 AI 智慧應用實務',h:'13:00-17:00'}],
+  '2026-05-14':[{c:'fs',t:'孫｜人力資源管理發展趨勢（TTQS）',h:'09:30-16:30'}],
+  '2026-05-18':[{c:'qi',t:'戚｜製造業 AI 智慧應用實務',h:'10:00-17:00'}],
+  '2026-05-19':[{c:'lan',t:'藍｜製造業現場管理 4M1E 合理化',h:'09:00-16:00'}],
+  '2026-05-22':[{c:'fs',t:'范｜碳邊境調整機制（CBAM）申報實務',h:'09:30-16:30'}],
+  '2026-05-25':[{c:'qi',t:'戚｜製造業 AI 智慧應用實務',h:'10:00-17:00'}],
+  '2026-05-26':[{c:'lan',t:'藍｜製造業現場管理 4M1E 合理化',h:'09:00-16:00'}],
+  '2026-05-27':[{c:'qi',t:'戚｜製造業 AI 智慧應用實務',h:'13:00-17:00'}],
+  '2026-05-29':[{c:'fs',t:'孫｜碳邊境調整機制（CBAM）申報實務',h:'09:30-16:30'}],
+  '2026-06-02':[{c:'lan',t:'藍｜主管管理能力精實強化',h:'09:00-16:00'}],
+  '2026-06-03':[{c:'qi',t:'戚｜製造業 AI 智慧應用實務',h:'13:00-17:00'}],
+  '2026-06-05':[{c:'fs',t:'孫｜碳邊境調整機制（CBAM）申報實務',h:'09:30-16:30'}],
+  '2026-06-08':[{c:'chen',t:'陳｜振動分析與 AI 預知保養實務',h:'09:00-16:30'}],
+  '2026-06-09':[{c:'lan',t:'藍｜主管管理能力精實強化',h:'09:00-16:00'}],
+  '2026-06-10':[{c:'chen',t:'陳｜振動分析與 AI 預知保養實務',h:'09:00-16:30'}],
+  '2026-06-11':[{c:'fs',t:'孫｜人力資源管理發展趨勢（TTQS）',h:'09:30-16:30'}],
+  '2026-06-12':[{c:'ext',t:'外訓｜ISO 14068-1 碳中和主任查證員',h:'09:30-16:30'}],
+  '2026-06-13':[{c:'ext',t:'外訓｜ISO 14068-1 碳中和主任查證員',h:'09:30-16:30'}],
+  '2026-06-14':[{c:'ext',t:'外訓｜ISO 14068-1 碳中和主任查證員',h:'09:30-16:30'}],
+  '2026-06-15':[{c:'qi',t:'戚｜Spec-Driven Development 產品開發實務',h:'10:00-17:00'}],
+  '2026-06-16':[{c:'lan',t:'藍｜主管管理能力精實強化',h:'09:00-16:00'}],
+  '2026-06-17':[{c:'qi',t:'戚｜Spec-Driven Development 產品開發實務',h:'13:00-17:00'}],
+  '2026-06-18':[{c:'fs',t:'范｜碳邊境調整機制（CBAM）申報實務',h:'09:30-16:30'}],
+  '2026-06-22':[{c:'ttqs',t:'洪國哲｜TTQS 外訓',h:''},{c:'qi',t:'戚｜Spec-Driven Development 產品開發實務',h:'13:00-17:00'}],
+  '2026-06-23':[{c:'lan',t:'藍｜主管管理能力精實強化',h:'09:00-16:00'}],
+  '2026-06-24':[{c:'qi',t:'戚｜Spec-Driven Development 產品開發實務',h:'13:00-17:00'}],
+  '2026-06-25':[{c:'fs',t:'孫｜ISO 14064-2 溫室氣體減量於移除增量實務',h:'09:30-16:30'}],
+  '2026-06-29':[{c:'ttqs',t:'洪國哲｜TTQS 外訓',h:''}],
+  '2026-06-30':[{c:'lan',t:'藍｜員工技能矩陣建置與工作輪調管理',h:'09:00-16:00'}],
+  '2026-07-01':[{c:'fs',t:'范｜ISO 14064-2 溫室氣體減量於移除增量實務',h:'09:30-16:30'}],
+  '2026-07-06':[{c:'ttqs',t:'洪國哲｜TTQS 外訓',h:''}],
+  '2026-07-07':[{c:'lan',t:'藍｜員工技能矩陣建置與工作輪調管理',h:'09:00-16:00'}],
+  '2026-07-08':[{c:'qi',t:'戚｜智慧製造－透過 AI 實踐工業 4.0',h:'13:00-17:00'}],
+  '2026-07-09':[{c:'fs',t:'孫｜人力資源管理發展趨勢（TTQS）',h:'09:30-16:30'}],
+  '2026-07-10':[{c:'qi',t:'戚｜智慧製造－透過 AI 實踐工業 4.0',h:'10:00-17:00'}],
+  '2026-07-13':[{c:'ttqs',t:'洪國哲｜TTQS 外訓',h:''}],
+  '2026-07-14':[{c:'lan',t:'藍｜員工技能矩陣建置與工作輪調管理',h:'09:00-16:00'}],
+  '2026-07-15':[{c:'qi',t:'戚｜智慧製造－透過 AI 實踐工業 4.0',h:'13:00-17:00'}],
+  '2026-07-16':[{c:'fs',t:'范｜ISO 14064-2 溫室氣體減量於移除增量實務',h:'09:30-16:30'}],
+  '2026-07-20':[{c:'fs',t:'孫｜ISO 14064-2 溫室氣體減量於移除增量實務',h:'09:30-16:30'}],
+  '2026-07-21':[{c:'lan',t:'藍｜員工技能矩陣建置與工作輪調管理',h:'09:00-16:00'},{c:'ext',t:'外訓｜ISO 14067 碳足跡查證主任查證員',h:'09:30-16:30'}],
+  '2026-07-22':[{c:'ext',t:'外訓｜ISO 14067 碳足跡查證主任查證員',h:'09:30-16:30'}],
+  '2026-07-23':[{c:'ext',t:'外訓｜ISO 14067 碳足跡查證主任查證員',h:'09:30-16:30'}],
+  '2026-07-24':[{c:'ttqs',t:'洪國哲｜TTQS 外訓',h:''},{c:'qi',t:'戚｜智慧製造－透過 AI 實踐工業 4.0',h:'09:00-13:00'}],
+  '2026-07-29':[{c:'qi',t:'戚｜智慧製造－透過 AI 實踐工業 4.0',h:'13:00-17:00'}],
+  '2026-07-31':[{c:'qi',t:'戚｜智慧製造－透過 AI 實踐工業 4.0',h:'09:00-13:00'}],
+  '2026-08-06':[{c:'fs',t:'孫｜人力資源管理發展趨勢（TTQS）',h:'09:30-16:30'}],
+};
+
+let curMonth = 5; // start at May
+
+function pad(n){ return String(n).padStart(2,'0'); }
+
+function monthHasEvents(m){
+  return Object.keys(EVTS).some(k => k.startsWith(`2026-${pad(m)}-`));
+}
+
+function buildTabs(){
+  const wrap = document.getElementById('tabs');
+  wrap.innerHTML = '';
+  for(let m = 3; m <= 12; m++){
+    const tab = document.createElement('div');
+    tab.className = 'tab' + (monthHasEvents(m) ? ' has-events' : '') + (m === curMonth ? ' active' : '');
+    tab.textContent = MONTHS[m];
+    tab.onclick = () => { curMonth = m; render(); };
+    wrap.appendChild(tab);
+  }
+}
+
+function buildSummary(month){
+  const counts = { lan:0, fs:0, qi:0, chen:0, ext:0, ttqs:0 };
+  const labels = { lan:'藍顧問', fs:'范/孫講師', qi:'戚務漢', chen:'陳彥夫', ext:'外訓', ttqs:'洪國哲 TTQS' };
+  const colors = { lan:'var(--lan)', fs:'var(--fs)', qi:'var(--qi)', chen:'var(--chen)', ext:'var(--ext)', ttqs:'var(--ttqs)' };
+  let total = 0;
+  for(let d = 1; d <= 31; d++){
+    const key = `2026-${pad(month)}-${pad(d)}`;
+    if(EVTS[key]) EVTS[key].forEach(e => { counts[e.c]++; total++; });
+  }
+  const wrap = document.getElementById('summary');
+  if(total === 0){ wrap.innerHTML = ''; return; }
+  let html = `<div class="sum-chip">本月共 <strong>${total}</strong> 堂課</div>`;
+  for(const [k,v] of Object.entries(counts)){
+    if(v > 0) html += `<div class="sum-chip"><span class="dot" style="background:${colors[k]}"></span>${labels[k]}：<strong>${v}</strong> 天</div>`;
+  }
+  wrap.innerHTML = html;
+}
+
+function render(){
+  document.getElementById('nav-title').textContent = `民國 115 年　${MONTHS[curMonth]}`;
+  buildTabs();
+
+  const firstDow  = new Date(2026, curMonth-1, 1).getDay();
+  const daysInMo  = new Date(2026, curMonth, 0).getDate();
+  const grid      = document.getElementById('grid');
+  grid.innerHTML  = '';
+
+  // empty leading cells
+  for(let i = 0; i < firstDow; i++){
+    const c = document.createElement('div');
+    c.className = 'cal-cell empty';
+    grid.appendChild(c);
+  }
+
+  for(let day = 1; day <= daysInMo; day++){
+    const dow = (firstDow + day - 1) % 7;
+    const key = `2026-${pad(curMonth)}-${pad(day)}`;
+    const isToday = (TODAY.getFullYear()===2026 && TODAY.getMonth()===curMonth-1 && TODAY.getDate()===day);
+
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell' +
+      (dow===0 ? ' c-sun' : dow===6 ? ' c-sat' : '') +
+      (isToday ? ' today' : '');
+
+    const num = document.createElement('div');
+    num.className = 'day-num';
+    num.textContent = day;
+    cell.appendChild(num);
+
+    const evList = EVTS[key] || [];
+    evList.forEach(ev => {
+      const pill = document.createElement('div');
+      pill.className = `evt-pill p-${ev.c}`;
+      pill.innerHTML = ev.t + (ev.h ? `<span class="time">${ev.h}</span>` : '');
+      cell.appendChild(pill);
+    });
+
+    grid.appendChild(cell);
+  }
+
+  // trailing empty cells
+  const used = (firstDow + daysInMo) % 7;
+  if(used > 0){
+    for(let i = used; i < 7; i++){
+      const c = document.createElement('div');
+      c.className = 'cal-cell empty';
+      grid.appendChild(c);
+    }
+  }
+
+  buildSummary(curMonth);
+}
+
+document.getElementById('prev').onclick = () => { if(curMonth > 3)  { curMonth--; render(); } };
+document.getElementById('next').onclick = () => { if(curMonth < 12) { curMonth++; render(); } };
+
+render();
+</script>
+</body>
+</html>
