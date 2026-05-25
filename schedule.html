@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>115年度上課日程表 - 久朝企業有限公司</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Microsoft JhengHei', 'Heiti TC', Arial, sans-serif;
+      background: #eef2f7;
+      color: #222;
+      padding: 24px 16px;
+    }
+    .page-title { text-align: center; margin-bottom: 20px; }
+    .page-title h1 { font-size: 1.45em; color: #1a3a5c; margin-bottom: 4px; }
+    .page-title h2 { font-size: 0.95em; color: #666; font-weight: normal; }
+
+    .legend {
+      display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: center; margin-bottom: 28px;
+      background: white; padding: 12px 20px; border-radius: 10px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.09);
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82em; font-weight: 600; }
+    .legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+    .months-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(540px, 1fr));
+      gap: 28px;
+    }
+
+    .month-card {
+      background: white; border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden;
+    }
+    .month-header {
+      background: #1a3a5c; color: white;
+      text-align: center; padding: 11px 8px;
+      font-size: 1.05em; font-weight: bold; letter-spacing: 1px;
+    }
+
+    .cal-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .cal-table th {
+      text-align: center; padding: 7px 2px; font-size: 0.8em;
+      border-bottom: 2px solid #dde4f0; background: #f0f4fb; font-weight: 700;
+    }
+    .cal-table th.h-sun { color: #c53030; }
+    .cal-table th.h-sat { color: #2b6cb0; }
+    .cal-table td {
+      border: 1px solid #e2e8f0; vertical-align: top;
+      padding: 4px 3px; height: 80px;
+    }
+    .cal-table td.empty { background: #f8f9fc; }
+    .cal-table td.c-sun .day-num { color: #c53030; }
+    .cal-table td.c-sat .day-num { color: #2b6cb0; }
+
+    .day-num {
+      font-size: 0.8em; font-weight: 700;
+      text-align: right; padding-right: 3px; margin-bottom: 3px;
+    }
+
+    .evt {
+      border-radius: 3px; padding: 2px 4px; margin-bottom: 2px;
+      font-size: 0.65em; line-height: 1.35; color: white;
+      word-break: break-all; cursor: default;
+    }
+    .lan  { background: #2563eb; }
+    .fs   { background: #16a34a; }
+    .qi   { background: #ea580c; }
+    .chen { background: #9333ea; }
+    .ext  { background: #dc2626; }
+    .ttqs { background: #0d9488; }
+
+    @media (max-width: 600px) {
+      .months-grid { grid-template-columns: 1fr; }
+      .evt { font-size: 0.6em; }
+    }
+    @media print {
+      body { padding: 8px; background: white; }
+      .month-card { box-shadow: none; border: 1px solid #bbb; page-break-inside: avoid; margin-bottom: 20px; }
+      .months-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-title">
+    <h1>久朝企業有限公司「企業人力資源提升計畫」</h1>
+    <h2>民國 115 年度　上課日程表</h2>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#2563eb"></div>藍顧問</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#16a34a"></div>范瓊文 / 孫馨田</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#ea580c"></div>戚務漢</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#9333ea"></div>陳彥夫</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#dc2626"></div>外訓</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#0d9488"></div>洪國哲－TTQS</div>
+  </div>
+
+  <div class="months-grid" id="cal"></div>
+
+  <script>
+    const MN = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+    const DN = ['日','一','二','三','四','五','六'];
+
+    const EVT = {
+      // ── 三月 ──
+      '2026-03-19': [{c:'fs', t:'范｜金屬機械業 ISO14067 碳足跡量化', h:'09:30-16:30'}],
+      '2026-03-26': [{c:'fs', t:'孫｜金屬機械業 ISO14067 碳足跡量化', h:'09:30-16:30'}],
+
+      // ── 四月 ──
+      '2026-04-02': [{c:'fs', t:'范｜金屬機械業 ISO14067 碳足跡量化', h:'09:30-16:30'}],
+      '2026-04-09': [{c:'fs', t:'孫｜人力資源管理發展趨勢（TTQS）', h:'09:30-16:30'}],
+      '2026-04-14': [{c:'lan', t:'藍｜TPS 精實生產－消除八大浪費', h:'08:00-17:00'}],
+      '2026-04-16': [{c:'fs', t:'孫｜金屬機械業 ISO14067 碳足跡量化', h:'09:30-16:30'}],
+      '2026-04-21': [{c:'lan', t:'藍｜TPS 精實生產－消除八大浪費', h:'08:00-17:00'}],
+      '2026-04-23': [{c:'fs', t:'范｜碳權抵換減量專案及管理機制', h:'09:30-16:30'}],
+      '2026-04-28': [{c:'lan', t:'藍｜TPS 精實生產－消除八大浪費', h:'08:00-17:00'}],
+      '2026-04-30': [{c:'fs', t:'孫｜碳權抵換減量專案及管理機制', h:'09:30-16:30'}],
+
+      // ── 五月 ──
+      '2026-05-05': [{c:'lan', t:'藍｜製造業現場管理 4M1E 合理化', h:'09:00-16:00'}],
+      '2026-05-07': [{c:'fs', t:'范｜碳邊境調整機制（CBAM）申報實務', h:'09:30-16:30'}],
+      '2026-05-12': [{c:'lan', t:'藍｜製造業現場管理 4M1E 合理化', h:'09:00-16:00'}],
+      '2026-05-13': [{c:'qi', t:'戚｜製造業 AI 智慧應用實務', h:'13:00-17:00'}],
+      '2026-05-14': [{c:'fs', t:'孫｜人力資源管理發展趨勢（TTQS）', h:'09:30-16:30'}],
+      '2026-05-18': [{c:'qi', t:'戚｜製造業 AI 智慧應用實務', h:'10:00-17:00'}],
+      '2026-05-19': [{c:'lan', t:'藍｜製造業現場管理 4M1E 合理化', h:'09:00-16:00'}],
+      '2026-05-22': [{c:'fs', t:'范｜碳邊境調整機制（CBAM）申報實務', h:'09:30-16:30'}],
+      '2026-05-25': [{c:'qi', t:'戚｜製造業 AI 智慧應用實務', h:'10:00-17:00'}],
+      '2026-05-26': [{c:'lan', t:'藍｜製造業現場管理 4M1E 合理化', h:'09:00-16:00'}],
+      '2026-05-27': [{c:'qi', t:'戚｜製造業 AI 智慧應用實務', h:'13:00-17:00'}],
+      '2026-05-29': [{c:'fs', t:'孫｜碳邊境調整機制（CBAM）申報實務', h:'09:30-16:30'}],
+
+      // ── 六月 ──
+      '2026-06-02': [{c:'lan', t:'藍｜主管管理能力精實強化', h:'09:00-16:00'}],
+      '2026-06-03': [{c:'qi', t:'戚｜製造業 AI 智慧應用實務', h:'13:00-17:00'}],
+      '2026-06-05': [{c:'fs', t:'孫｜碳邊境調整機制（CBAM）申報實務', h:'09:30-16:30'}],
+      '2026-06-08': [{c:'chen', t:'陳｜振動分析與 AI 預知保養實務', h:'09:00-16:30'}],
+      '2026-06-09': [{c:'lan', t:'藍｜主管管理能力精實強化', h:'09:00-16:00'}],
+      '2026-06-10': [{c:'chen', t:'陳｜振動分析與 AI 預知保養實務', h:'09:00-16:30'}],
+      '2026-06-11': [{c:'fs', t:'孫｜人力資源管理發展趨勢（TTQS）', h:'09:30-16:30'}],
+      '2026-06-12': [{c:'ext', t:'外訓｜ISO 14068-1 碳中和主任查證員', h:'09:30-16:30'}],
+      '2026-06-13': [{c:'ext', t:'外訓｜ISO 14068-1 碳中和主任查證員', h:'09:30-16:30'}],
+      '2026-06-14': [{c:'ext', t:'外訓｜ISO 14068-1 碳中和主任查證員', h:'09:30-16:30'}],
+      '2026-06-15': [{c:'qi', t:'戚｜Spec-Driven Development 實務', h:'10:00-17:00'}],
+      '2026-06-16': [{c:'lan', t:'藍｜主管管理能力精實強化', h:'09:00-16:00'}],
+      '2026-06-17': [{c:'qi', t:'戚｜Spec-Driven Development 實務', h:'13:00-17:00'}],
+      '2026-06-18': [{c:'fs', t:'范｜碳邊境調整機制（CBAM）申報實務', h:'09:30-16:30'}],
+      '2026-06-22': [
+        {c:'ttqs', t:'洪國哲｜TTQS 外訓', h:''},
+        {c:'qi', t:'戚｜Spec-Driven Development 實務', h:'13:00-17:00'}
+      ],
+      '2026-06-23': [{c:'lan', t:'藍｜主管管理能力精實強化', h:'09:00-16:00'}],
+      '2026-06-24': [{c:'qi', t:'戚｜Spec-Driven Development 實務', h:'13:00-17:00'}],
+      '2026-06-25': [{c:'fs', t:'孫｜ISO 14064-2 溫室氣體減量實務', h:'09:30-16:30'}],
+      '2026-06-29': [{c:'ttqs', t:'洪國哲｜TTQS 外訓', h:''}],
+      '2026-06-30': [{c:'lan', t:'藍｜員工技能矩陣建置與工作輪調', h:'09:00-16:00'}],
+
+      // ── 七月 ──
+      '2026-07-01': [{c:'fs', t:'范｜ISO 14064-2 溫室氣體減量實務', h:'09:30-16:30'}],
+      '2026-07-06': [{c:'ttqs', t:'洪國哲｜TTQS 外訓', h:''}],
+      '2026-07-07': [{c:'lan', t:'藍｜員工技能矩陣建置與工作輪調', h:'09:00-16:00'}],
+      '2026-07-08': [{c:'qi', t:'戚｜智慧製造－透過 AI 實踐工業 4.0', h:'13:00-17:00'}],
+      '2026-07-09': [{c:'fs', t:'孫｜人力資源管理發展趨勢（TTQS）', h:'09:30-16:30'}],
+      '2026-07-10': [{c:'qi', t:'戚｜智慧製造－透過 AI 實踐工業 4.0', h:'10:00-17:00'}],
+      '2026-07-13': [{c:'ttqs', t:'洪國哲｜TTQS 外訓', h:''}],
+      '2026-07-14': [{c:'lan', t:'藍｜員工技能矩陣建置與工作輪調', h:'09:00-16:00'}],
+      '2026-07-15': [{c:'qi', t:'戚｜智慧製造－透過 AI 實踐工業 4.0', h:'13:00-17:00'}],
+      '2026-07-16': [{c:'fs', t:'范｜ISO 14064-2 溫室氣體減量實務', h:'09:30-16:30'}],
+      '2026-07-20': [{c:'fs', t:'孫｜ISO 14064-2 溫室氣體減量實務', h:'09:30-16:30'}],
+      '2026-07-21': [
+        {c:'lan', t:'藍｜員工技能矩陣建置與工作輪調', h:'09:00-16:00'},
+        {c:'ext', t:'外訓｜ISO 14067 碳足跡查證主任查證員', h:'09:30-16:30'}
+      ],
+      '2026-07-22': [{c:'ext', t:'外訓｜ISO 14067 碳足跡查證主任查證員', h:'09:30-16:30'}],
+      '2026-07-23': [{c:'ext', t:'外訓｜ISO 14067 碳足跡查證主任查證員', h:'09:30-16:30'}],
+      '2026-07-24': [
+        {c:'ttqs', t:'洪國哲｜TTQS 外訓', h:''},
+        {c:'qi', t:'戚｜智慧製造－透過 AI 實踐工業 4.0', h:'09:00-13:00'}
+      ],
+      '2026-07-29': [{c:'qi', t:'戚｜智慧製造－透過 AI 實踐工業 4.0', h:'13:00-17:00'}],
+      '2026-07-31': [{c:'qi', t:'戚｜智慧製造－透過 AI 實踐工業 4.0', h:'09:00-13:00'}],
+
+      // ── 八月 ──
+      '2026-08-06': [{c:'fs', t:'孫｜人力資源管理發展趨勢（TTQS）', h:'09:30-16:30'}],
+
+      // ── 十一月（預定）──
+      '2026-11-01': [{c:'fs', t:'孫｜員工評估及績效制度化改善（預定）', h:''}],
+    };
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function renderMonth(year, month) {
+      const firstDow = new Date(year, month - 1, 1).getDay();
+      const days     = new Date(year, month, 0).getDate();
+
+      let html = `<div class="month-card">
+        <div class="month-header">民國 115 年　${MN[month-1]}（${month} 月）</div>
+        <table class="cal-table"><tr>`;
+
+      DN.forEach((d, i) => {
+        const cls = i === 0 ? 'h-sun' : i === 6 ? 'h-sat' : '';
+        html += `<th class="${cls}">${d}</th>`;
+      });
+      html += '</tr><tr>';
+
+      for (let i = 0; i < firstDow; i++) html += '<td class="empty"></td>';
+
+      let dow = firstDow;
+      for (let day = 1; day <= days; day++) {
+        const key  = `${year}-${pad(month)}-${pad(day)}`;
+        const evts = EVT[key] || [];
+        const cls  = dow === 0 ? 'c-sun' : dow === 6 ? 'c-sat' : '';
+
+        html += `<td class="${cls}"><div class="day-num">${day}</div>`;
+        evts.forEach(e => {
+          html += `<div class="evt ${e.c}">${e.t}${e.h ? '<br>' + e.h : ''}</div>`;
+        });
+        html += '</td>';
+
+        dow = (dow + 1) % 7;
+        if (dow === 0 && day < days) html += '</tr><tr>';
+      }
+
+      const tail = dow === 0 ? 0 : 7 - dow;
+      for (let i = 0; i < tail; i++) html += '<td class="empty"></td>';
+
+      html += '</tr></table></div>';
+      return html;
+    }
+
+    const container = document.getElementById('cal');
+    for (let m = 3; m <= 12; m++) container.innerHTML += renderMonth(2026, m);
+  </script>
+</body>
+</html>
