@@ -7,10 +7,10 @@ from datetime import date
 
 doc = Document()
 
-# 頁面設定（A4 橫向）
+# 頁面設定（A4 直向）
 section = doc.sections[0]
-section.page_width = Cm(29.7)
-section.page_height = Cm(21.0)
+section.page_width = Cm(21.0)
+section.page_height = Cm(29.7)
 section.left_margin = Cm(1.5)
 section.right_margin = Cm(1.5)
 section.top_margin = Cm(1.5)
@@ -67,7 +67,7 @@ doc.add_paragraph()
 
 # 主要支出表格
 headers = ['日期', '類別', '項目說明', '收入\n（元）', '支出\n（元）', '結餘\n（元）', '備註']
-col_widths = [Cm(2.5), Cm(2.5), Cm(6.0), Cm(2.5), Cm(2.5), Cm(2.5), Cm(4.0)]
+col_widths = [Cm(2.2), Cm(2.2), Cm(4.5), Cm(2.2), Cm(2.2), Cm(2.2), Cm(2.5)]
 
 table = doc.add_table(rows=26, cols=len(headers))
 table.style = 'Table Grid'
